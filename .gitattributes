@@ -1,0 +1,6 @@
+# Keep generated source deterministic on Windows without changing host Git settings.
+* text=auto eol=lf
+# Hash-pinned inputs are immutable bytes, not line-ending conversion candidates.
+web/vendor/** -text
+tools/vendor/** -text
+*.png -text

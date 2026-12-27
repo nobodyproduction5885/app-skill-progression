@@ -1,0 +1,778 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nobodyworld:app-skill-progression:profile-snapshot-v1",
+  "title": "profile-snapshot-v1 \u2014 product-owned contract",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "nobodyworld.skill-progression.profile"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "snapshot_id": {
+      "$ref": "#/$defs/hash"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "authority": {
+          "const": "app-skill-progression"
+        },
+        "application_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "state_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "as_of": {
+          "$ref": "#/$defs/time"
+        }
+      },
+      "required": [
+        "authority",
+        "application_version",
+        "state_revision",
+        "as_of"
+      ]
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "authority": {
+          "$ref": "#/$defs/id"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      },
+      "required": [
+        "authority",
+        "id"
+      ]
+    },
+    "audience": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "grant_id": {
+      "$ref": "#/$defs/id"
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      },
+      "maxItems": 8,
+      "uniqueItems": true
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "complete-for-declared-scope",
+            "partial"
+          ]
+        },
+        "track_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 1000,
+          "uniqueItems": true
+        },
+        "omitted": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "status",
+        "track_ids",
+        "omitted"
+      ]
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "xp": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "next_threshold": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "title",
+          "xp",
+          "level",
+          "next_threshold"
+        ]
+      },
+      "maxItems": 1000
+    },
+    "achievements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "status": {
+            "enum": [
+              "earned",
+              "locked",
+              "revoked",
+              "unknown"
+            ]
+          },
+          "effect_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "maxItems": 1000,
+            "uniqueItems": true
+          },
+          "icon_id": {
+            "$ref": "#/$defs/id"
+          },
+          "icon_version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "title",
+          "status",
+          "effect_ids"
+        ],
+        "dependentRequired": {
+          "icon_id": [
+            "icon_version"
+          ],
+          "icon_version": [
+            "icon_id"
+          ]
+        }
+      },
+      "maxItems": 1000
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "authority": {
+            "const": "mcp-mastery-passport"
+          },
+          "definition_id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 5
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "assessment_evidence_current": {
+            "type": "boolean"
+          },
+          "latest_assessment_id": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "observed_at": {
+            "$ref": "#/$defs/time"
+          }
+        },
+        "required": [
+          "authority",
+          "definition_id",
+          "name",
+          "score",
+          "confidence",
+          "assessment_evidence_current",
+          "latest_assessment_id",
+          "observed_at"
+        ]
+      },
+      "maxItems": 1000
+    },
+    "icons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/icon"
+      },
+      "maxItems": 128
+    },
+    "activity_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "origin_producer": {
+            "$ref": "#/$defs/id"
+          },
+          "activity_id": {
+            "$ref": "#/$defs/id"
+          },
+          "occurrence_id": {
+            "$ref": "#/$defs/id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000
+          }
+        },
+        "required": [
+          "origin_producer",
+          "activity_id",
+          "occurrence_id",
+          "revision"
+        ]
+      },
+      "maxItems": 1000
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "revocation": {
+          "const": "offline-copies-cannot-be-recalled"
+        },
+        "verification": {
+          "const": "source-asserted-not-cryptographic-certification"
+        }
+      },
+      "required": [
+        "revocation",
+        "verification"
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "schema_version",
+    "snapshot_id",
+    "source",
+    "subject",
+    "audience",
+    "grant_id",
+    "scopes",
+    "expires_at",
+    "coverage",
+    "tracks",
+    "achievements",
+    "assessments",
+    "icons",
+    "limits"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._/@:-]*$"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 40
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "authority": {
+          "$ref": "#/$defs/id"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "authority",
+        "id"
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "authority": {
+          "$ref": "#/$defs/id"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "authority",
+        "id"
+      ]
+    },
+    "icon": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "mime": {
+          "const": "image/png"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "variant": {
+          "enum": [
+            "default",
+            "light",
+            "dark",
+            "monochrome"
+          ]
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "data_base64": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1398104
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "sha256",
+        "mime",
+        "width",
+        "height",
+        "bytes",
+        "alt",
+        "variant",
+        "license",
+        "attribution",
+        "data_base64"
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "family_id": {
+          "$ref": "#/$defs/id"
+        },
+        "activity_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "minimum_review": {
+          "enum": [
+            "self_reported",
+            "observed",
+            "reviewed"
+          ]
+        },
+        "minimum_evidence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "track_id": {
+          "$ref": "#/$defs/id"
+        },
+        "track_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "max_awards": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "repeatable": {
+          "type": "boolean"
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "required_facts": {
+          "type": "object",
+          "maxProperties": 32,
+          "additionalProperties": {
+            "type": [
+              "boolean",
+              "string",
+              "number"
+            ]
+          }
+        }
+      },
+      "required": [
+        "family_id",
+        "activity_types",
+        "minimum_review",
+        "minimum_evidence",
+        "points",
+        "track_id",
+        "track_version",
+        "max_awards",
+        "repeatable",
+        "prerequisites",
+        "required_facts"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "owner": {
+          "$ref": "#/$defs/id"
+        },
+        "object_id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "digest": {
+          "$ref": "#/$defs/hash"
+        },
+        "validity": {
+          "enum": [
+            "active",
+            "retracted",
+            "superseded",
+            "unknown"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "observation",
+            "measurement",
+            "artifact",
+            "review"
+          ]
+        }
+      },
+      "required": [
+        "owner",
+        "object_id",
+        "revision",
+        "validity",
+        "kind"
+      ]
+    },
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "kind": {
+          "enum": [
+            "skill",
+            "track",
+            "achievement"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "active",
+            "retired"
+          ]
+        },
+        "issuer_id": {
+          "$ref": "#/$defs/id"
+        },
+        "evidence_expectation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "icon_id": {
+          "$ref": "#/$defs/id"
+        },
+        "canonical_ref": {
+          "$ref": "#/$defs/reference"
+        },
+        "skill_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "level_thresholds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "maxItems": 50
+        },
+        "rule": {
+          "$ref": "#/$defs/rule"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "kind",
+        "title",
+        "description",
+        "aliases",
+        "tags",
+        "status",
+        "issuer_id",
+        "evidence_expectation"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "achievement"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rule"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "track"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "level_thresholds"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "$comment": "Structural schema. src/core/validation.ts additionally enforces byte limits, safe IDs, scalar bounds, source/subject authority, exact immutable references, icon integrity, graph acyclicity and cross-record invariants. Never compile an imported remote schema."
+}

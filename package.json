@@ -1,0 +1,26 @@
+{
+  "name": "@nobodyworld/app-skill-progression",
+  "version": "0.1.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "description": "Person-centered local-first skills, practice, evidence references and portable achievements.",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "start": "node run.mjs",
+    "cli": "node runtime/cli.js",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "check": "node scripts/check.mjs",
+    "test:browser": "python tests/browser_acceptance.py",
+    "verify:vendor": "node scripts/verify-vendor.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "@types/node": "24.0.4",
+    "undici-types": "7.8.0"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "runtime": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "scheduler": "0.23.0"
+  },
+  "development": {
+    "typescript": "5.8.3",
+    "@types/node": "24.0.4",
+    "undici-types": "7.8.0"
+  },
+  "status": "offline-compatibility-build; current versions not acquired",
+  "files": [
+    {
+      "path": "web/vendor/961.29c067b15a524e556eed.js",
+      "sha256": "4c0e5031d01762064070ac8f272fcb191164fea351f61bdd6477f584ea829b15",
+      "bytes": 135510,
+      "origin": "authentic nwbuild kit reference/JupyterLab 4.5.3"
+    },
+    {
+      "path": "web/vendor/react.LICENSE.txt",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "bytes": 1086,
+      "origin": "authentic nwbuild kit reference/JupyterLab 4.5.3"
+    },
+    {
+      "path": "web/vendor/scheduler.LICENSE.txt",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "bytes": 1086,
+      "origin": "authentic nwbuild kit reference/JupyterLab 4.5.3"
+    },
+    {
+      "path": "web/vendor/6540.51c00e890179a4832552.js.LICENSE.txt",
+      "sha256": "cd1b8bde90ea9eea77b30ccfa335dbe4f69ab2dd76f9ff59758c1008ce366269",
+      "bytes": 237,
+      "origin": "authentic nwbuild kit reference/JupyterLab 4.5.3"
+    },
+    {
+      "path": "web/vendor/6540.51c00e890179a4832552.js",
+      "sha256": "6af644f0b2def8b62db1935a15c97c97cc1c9d0fa1f70af1ffd83a5cca080b61",
+      "bytes": 6719,
+      "origin": "authentic nwbuild kit reference/JupyterLab 4.5.3"
+    },
+    {
+      "path": "web/vendor/JUPYTERLAB-LICENSE.txt",
+      "sha256": "009450f0063a001b5d498e1b52b641045da0ff031919b0f910c1484d233441ed",
+      "bytes": 1707,
+      "origin": "authentic nwbuild kit reference/JupyterLab 4.5.3"
+    },
+    {
+      "path": "web/vendor/961.29c067b15a524e556eed.js.LICENSE.txt",
+      "sha256": "2dfa0ccb9d0eea73a682d9b55bc9b83da81d0af09dd193ee037e8dfe82ab2c39",
+      "bytes": 483,
+      "origin": "authentic nwbuild kit reference/JupyterLab 4.5.3"
+    },
+    {
+      "path": "web/vendor/react-dom.LICENSE.txt",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "bytes": 1086,
+      "origin": "authentic nwbuild kit reference/JupyterLab 4.5.3"
+    },
+    {
+      "path": "tools/vendor/undici-types-7.8.0.tgz",
+      "sha256": "964bfdfc5eddc1c05071d95ced3b1de9526d0a06879451214e8ac2d71f2e6d8a",
+      "bytes": 25671,
+      "origin": "npm pack of actual installed development package; not registry latest"
+    },
+    {
+      "path": "tools/vendor/typescript-5.8.3.tgz",
+      "sha256": "72e75dbeb92c2e6eb9a34cb59d74fab5c2ee6f32a0324a89405f6165d5a08374",
+      "bytes": 4250436,
+      "origin": "npm pack of actual installed development package; not registry latest"
+    },
+    {
+      "path": "tools/vendor/types-node-24.0.4.tgz",
+      "sha256": "0797ba707fa6c9c70c673c3d8ec6a3097dc12e836a502f46a69ff560d75d2c82",
+      "bytes": 428528,
+      "origin": "npm pack of actual installed development package; not registry latest"
+    }
+  ]
+}

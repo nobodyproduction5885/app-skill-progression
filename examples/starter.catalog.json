@@ -1,0 +1,365 @@
+{
+  "format": "nobodyworld.skill-progression.catalog",
+  "schema_version": 1,
+  "issuer_id": "progression.starter",
+  "revision": 1,
+  "definitions": [
+    {
+      "id": "progression.starter/electronics-foundations",
+      "version": 1,
+      "kind": "track",
+      "title": "Electronics Foundations",
+      "description": "Understand parts, make careful measurements and document real projects. Practice XP is not a competence or safety certification.",
+      "aliases": [],
+      "tags": [
+        "Electronics",
+        "Practice"
+      ],
+      "status": "active",
+      "issuer_id": "progression.starter",
+      "evidence_expectation": "Source-referenced, reviewed work. Board identity and ratings must be confirmed in the owning application.",
+      "level_thresholds": [
+        0,
+        80,
+        180,
+        350,
+        600
+      ]
+    },
+    {
+      "id": "progression.starter/skill-identify",
+      "version": 1,
+      "kind": "skill",
+      "title": "Identify components",
+      "description": "A practice area in the product-owned starter catalog; not a duplicate assessment or claim of proficiency.",
+      "aliases": [],
+      "tags": [
+        "Electronics"
+      ],
+      "status": "active",
+      "issuer_id": "progression.starter",
+      "evidence_expectation": "Record the actual performer, result and source evidence; distinguish self-report from reviewed work.",
+      "icon_id": "progression.starter/icon-identify"
+    },
+    {
+      "id": "progression.starter/identify",
+      "version": 1,
+      "kind": "achievement",
+      "title": "Component explorer",
+      "description": "Identify a component and document how its identity was checked.",
+      "aliases": [],
+      "tags": [
+        "Electronics",
+        "Practice"
+      ],
+      "status": "active",
+      "issuer_id": "progression.starter",
+      "evidence_expectation": "At least one active source reference and an explicit performance review. No automatic safety certification.",
+      "icon_id": "progression.starter/icon-identify",
+      "skill_ids": [
+        "progression.starter/skill-identify"
+      ],
+      "rule": {
+        "family_id": "progression.starter/identify",
+        "activity_types": [
+          "component.identification"
+        ],
+        "minimum_review": "reviewed",
+        "minimum_evidence": 1,
+        "points": 25,
+        "track_id": "progression.starter/electronics-foundations",
+        "track_version": 1,
+        "max_awards": 1,
+        "repeatable": false,
+        "prerequisites": [],
+        "required_facts": {
+          "result_confirmed": true
+        }
+      }
+    },
+    {
+      "id": "progression.starter/skill-breadboard",
+      "version": 1,
+      "kind": "skill",
+      "title": "Complete a reviewed build",
+      "description": "A practice area in the product-owned starter catalog; not a duplicate assessment or claim of proficiency.",
+      "aliases": [],
+      "tags": [
+        "Electronics"
+      ],
+      "status": "active",
+      "issuer_id": "progression.starter",
+      "evidence_expectation": "Record the actual performer, result and source evidence; distinguish self-report from reviewed work.",
+      "icon_id": "progression.starter/icon-breadboard"
+    },
+    {
+      "id": "progression.starter/breadboard",
+      "version": 1,
+      "kind": "achievement",
+      "title": "Breadboard builder",
+      "description": "Complete and review a physical breadboard build. A Craft click alone does not qualify.",
+      "aliases": [],
+      "tags": [
+        "Electronics",
+        "Practice"
+      ],
+      "status": "active",
+      "issuer_id": "progression.starter",
+      "evidence_expectation": "At least one active source reference and an explicit performance review. No automatic safety certification.",
+      "icon_id": "progression.starter/icon-breadboard",
+      "skill_ids": [
+        "progression.starter/skill-breadboard"
+      ],
+      "rule": {
+        "family_id": "progression.starter/breadboard",
+        "activity_types": [
+          "breadboard.completed"
+        ],
+        "minimum_review": "reviewed",
+        "minimum_evidence": 1,
+        "points": 55,
+        "track_id": "progression.starter/electronics-foundations",
+        "track_version": 1,
+        "max_awards": 1,
+        "repeatable": false,
+        "prerequisites": [
+          "progression.starter/identify"
+        ],
+        "required_facts": {
+          "result_confirmed": true
+        }
+      }
+    },
+    {
+      "id": "progression.starter/skill-measurement",
+      "version": 1,
+      "kind": "skill",
+      "title": "Document a measurement",
+      "description": "A practice area in the product-owned starter catalog; not a duplicate assessment or claim of proficiency.",
+      "aliases": [],
+      "tags": [
+        "Electronics"
+      ],
+      "status": "active",
+      "issuer_id": "progression.starter",
+      "evidence_expectation": "Record the actual performer, result and source evidence; distinguish self-report from reviewed work.",
+      "icon_id": "progression.starter/icon-measurement"
+    },
+    {
+      "id": "progression.starter/measurement",
+      "version": 1,
+      "kind": "achievement",
+      "title": "Measured, not guessed",
+      "description": "Record a measurement, method and reviewed result.",
+      "aliases": [],
+      "tags": [
+        "Electronics",
+        "Practice"
+      ],
+      "status": "active",
+      "issuer_id": "progression.starter",
+      "evidence_expectation": "At least one active source reference and an explicit performance review. No automatic safety certification.",
+      "icon_id": "progression.starter/icon-measurement",
+      "skill_ids": [
+        "progression.starter/skill-measurement"
+      ],
+      "rule": {
+        "family_id": "progression.starter/measurement",
+        "activity_types": [
+          "measurement.documented"
+        ],
+        "minimum_review": "reviewed",
+        "minimum_evidence": 1,
+        "points": 30,
+        "track_id": "progression.starter/electronics-foundations",
+        "track_version": 1,
+        "max_awards": 10,
+        "repeatable": true,
+        "prerequisites": [],
+        "required_facts": {
+          "result_confirmed": true
+        }
+      }
+    },
+    {
+      "id": "progression.starter/skill-recovery",
+      "version": 1,
+      "kind": "skill",
+      "title": "Recover and test a part",
+      "description": "A practice area in the product-owned starter catalog; not a duplicate assessment or claim of proficiency.",
+      "aliases": [],
+      "tags": [
+        "Electronics"
+      ],
+      "status": "active",
+      "issuer_id": "progression.starter",
+      "evidence_expectation": "Record the actual performer, result and source evidence; distinguish self-report from reviewed work.",
+      "icon_id": "progression.starter/icon-recovery"
+    },
+    {
+      "id": "progression.starter/recovery",
+      "version": 1,
+      "kind": "achievement",
+      "title": "Second life",
+      "description": "Recover a part and document a usable test result. Salvage planning is not recovery.",
+      "aliases": [],
+      "tags": [
+        "Electronics",
+        "Practice"
+      ],
+      "status": "active",
+      "issuer_id": "progression.starter",
+      "evidence_expectation": "At least one active source reference and an explicit performance review. No automatic safety certification.",
+      "icon_id": "progression.starter/icon-recovery",
+      "skill_ids": [
+        "progression.starter/skill-recovery"
+      ],
+      "rule": {
+        "family_id": "progression.starter/recovery",
+        "activity_types": [
+          "salvage.tested"
+        ],
+        "minimum_review": "reviewed",
+        "minimum_evidence": 1,
+        "points": 45,
+        "track_id": "progression.starter/electronics-foundations",
+        "track_version": 1,
+        "max_awards": 1,
+        "repeatable": false,
+        "prerequisites": [
+          "progression.starter/measurement"
+        ],
+        "required_facts": {
+          "result_confirmed": true
+        }
+      }
+    },
+    {
+      "id": "progression.starter/skill-microcontroller",
+      "version": 1,
+      "kind": "skill",
+      "title": "Complete a confirmed-board project",
+      "description": "A practice area in the product-owned starter catalog; not a duplicate assessment or claim of proficiency.",
+      "aliases": [],
+      "tags": [
+        "Electronics"
+      ],
+      "status": "active",
+      "issuer_id": "progression.starter",
+      "evidence_expectation": "Record the actual performer, result and source evidence; distinguish self-report from reviewed work.",
+      "icon_id": "progression.starter/icon-microcontroller"
+    },
+    {
+      "id": "progression.starter/microcontroller",
+      "version": 1,
+      "kind": "achievement",
+      "title": "First program",
+      "description": "Complete a project using a confirmed board identity and documented test result.",
+      "aliases": [],
+      "tags": [
+        "Electronics",
+        "Practice"
+      ],
+      "status": "active",
+      "issuer_id": "progression.starter",
+      "evidence_expectation": "At least one active source reference and an explicit performance review. No automatic safety certification.",
+      "icon_id": "progression.starter/icon-microcontroller",
+      "skill_ids": [
+        "progression.starter/skill-microcontroller"
+      ],
+      "rule": {
+        "family_id": "progression.starter/microcontroller",
+        "activity_types": [
+          "microcontroller.completed"
+        ],
+        "minimum_review": "reviewed",
+        "minimum_evidence": 1,
+        "points": 80,
+        "track_id": "progression.starter/electronics-foundations",
+        "track_version": 1,
+        "max_awards": 1,
+        "repeatable": false,
+        "prerequisites": [
+          "progression.starter/breadboard",
+          "progression.starter/measurement"
+        ],
+        "required_facts": {
+          "result_confirmed": true,
+          "board_confirmed": true
+        }
+      }
+    }
+  ],
+  "icons": [
+    {
+      "id": "progression.starter/icon-identify",
+      "version": 1,
+      "sha256": "5399095a80e90956e5795d9e9eead163cee2b18df7c61991454e476ee2ff98fd",
+      "mime": "image/png",
+      "width": 128,
+      "height": 128,
+      "bytes": 1424,
+      "alt": "Component explorer achievement emblem",
+      "variant": "default",
+      "license": "CC0-1.0",
+      "attribution": "Original geometric artwork created for Nobodyworld Skill Progression, 2026.",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFV0lEQVR4nO2dwZHcOAxFuS4nsLdNwLlsMk5gA3ACk8zksgnszSF4T6rqosUWAX6AAPjfeUZN8j+BbIlqtUYIIYSQE/ljdwM8+Pfnf7+0//vtz79Kj1Gpzq0ELaWKGKk74Rn4E1mFSNfoSKGPyCRDmoZmCL4ngwihG5gx9BFRZQjZqErB90QTIVRjKgffE0WEL7sbcHFS+K3F6e92Cz0G4u9/vqv/9/PHB7Al9+ysBlsFsAh/JexZLKTYJcGWD0UH/xT6SmCWx77DWwR3AVDhj4LxKNnWn+0pgasAiPDvBt8j9BFW7fGSwOVDVoOPFvoIi3Zai2AuADr8iMH3oNtsKYGpACvhZwy+B9kHKwnMBNCGXyH4HlSfLCQwEQARfoXgexD9Q0sAvxTM8Me89kt7wQp9DQVqk6ZxJwR/x2q/UZUAVgEYvozVaoCqBNvuBp4c/gViSlgFUkakNl6dPTX4O7RjsjoVLFcAho/hGg9pJVidCpYEYPhYdkjgtgZg+HNoJdCiFkBiHcOXoZFAWwVUAmjCJzqsJXCbAnj2y/AaL7EALP1+eEwFIgEYvj/WEphMAZz3bbAY12kBNAsMnv0YNOM4mxe8ArD022B1fWBKgCiPMREZM7lBKwDPflssqgBMAC78fEGN96MA0vLPs98W6fg+5Rfm8XCyh7cCzJ79nPt9ka4F3uXICnA4ywLw7N8D6hvBUIDo3/37jmsHAnWc6Izy/OrdECSosKqGPsPSFLCr/I8CkwaJOs4uENMAF4GHcytA9Pmf6LjLVV0BopX/U1mdBspNAbMD8fR3p4hWTgAigwIcTioBvMv7CdPAbwLMfAPg5d9YSBaCfb6pKsAdKAlPlTmNACeU4x2kEUCK9eXiKqQW4NSyjcT9bqDFGfX54wPyUgjtcdB98hQ7dQXYTYXpIa0AM2eJ1aYRxDGjkE6AUfDastn/3+xxsgd/kU6A1rj4Q+K+CNxx+3h1kfh6nHdkFDNlBdhNlfLfWjEBpGcgcj2R8exvrZgAHlQ6+1s7RABuHx/zmwAzPz7s/WuW0dld/iW35/t8y1WA2TAqrug1lBOAyKAAi2SvFCUFQJX37OHOoBaAC8EYgqzuz7wVYNe77Iktd7mWnALIPEsCRJ4GUJd50befkSC256f+gYgZUK9mi/CKNwuGFaDCOkC72cPqODsZ5bm8Bog8DVQG9XQWF4GH81aA2WmAVcAX6dn/LkdWgMN5FEC6GGQVsEU6vk/5wSpAxpVxZlDjDZ0CuBawxeJ3GaYEqHBN4ERmcoMvAlkFbLD6VZZpATRVgBJg0IzjbF4mXwO5ILTBYlxFAkiqAKcCDJrSL8lJXAEogR/W4bfmeCWQEsjwGi+VAJoqQHRYnv2tLVQATgV2eJT+C7cpgBLM4f0rrEsCSK2jBO/Rhr9ypXa5AlACDDvCb6012DV+6WtmXgU4eaG4Mg6IezTbNoRU3WUrIcJJABNAY+PJEqyGj7pDC7/Nq33jWISzwQNEP5G35+FTgLZxJ1SDaOG3ZlABLhCVoLUa1QDVJ4uNOaY7fVZeQFlBBGQfrHZlmW/1Wn0LaUYR0G223JLnstcPLUFrMUWwaKf1fkzXzZ6IdxJHk8GqPV4bcd13+6JeTD36puAhg/Vne+7C3rLdG/128qevjSvBWB77Du8t+Fv3+1u8pt7jGoJFldn17MX2Bz4sJOhB/TKIFTsfvNkuwIWHCNGI8MRVmMfDIwyGJ1H6G6IRPZWrQZTgL0I1pqeSCNGCvwjZqDsyyhA19FfCN7AngwgZgr9I09A7IsmQKfRXUjZ6hKcQWQPvKdGJJ1bEqBI0IYQQ0vE/rHn4IYrTBYMAAAAASUVORK5CYII="
+    },
+    {
+      "id": "progression.starter/icon-breadboard",
+      "version": 1,
+      "sha256": "cb55041919c36158bd53f96dbccf3c141b0083cce74308255a75521df878feeb",
+      "mime": "image/png",
+      "width": 128,
+      "height": 128,
+      "bytes": 1417,
+      "alt": "Breadboard builder achievement emblem",
+      "variant": "default",
+      "license": "CC0-1.0",
+      "attribution": "Original geometric artwork created for Nobodyworld Skill Progression, 2026.",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFUElEQVR4nO2dy3HcMBBEIZdT8M2JOQAloQCUhAJQYropiPWJVSyIXBKYnkEP0O+8nwG6MfiSKEUIIYQQK/IyOoAIvr4fj97v/v3zMnUdTVU4i9CtzGKM1IWIFPyKrIZIFzST6GdkMkOaQDMIX5PBCNQBZhT9DFYzUAY1k/A1bEagCmZm4WtYjPBrdAAbK4lfCk95h7swoiJe3z67v/vx/g8YyTEjs8FQA3iIbxH7Lh6mGGWCIX+KFv5KdItgnr99RLQRwg2AEv9MmIiU7f3fkSYINQBC/KPKjxD9DK94okwQ8idW4dlEP8MjTm8juBsALT6j8DXomD1N4GoAi/gZha9BlsHLBG4G6BV/BuFrUGXyMIGLARDizyB8DaJ8aBPAl4Il/jn7cvUuWKHXUKBu6gluBeGPsJYblQlgGUDit2HNBqhMMGw3cGXxNxBdghVIGml141bYVYU/ordOrF2BOQNIfAxbfbRmAmtXYDKAxMcywgRhYwCJf49eE/TSbYAW10n8NnpM0JsFugzQI77ow9sEv1u/0Etr65/ROC118PH+L6QOmqcQ3ql/RuFreuqj5TstU8OmLkDiY2gpp/d4wGUW0CPkKuJvsNTR7VTh2fqzHPmyYimnV1cAzwCIKd+M4peCqRN0FrhlAM+nd2Y8AfSMunyeXd8d3aAZQAs+vnhkAZgBVhvEjQZV35cGaE3/av2+tNbvlX40j4eLMTw1wN3Wr74/ltaxwDMdw/YCULQeJWP7PBvmLiCy9deOv2oBbJ9HgpoRnBqA5RUmAsOZnhoELo7JANGDv/p/rv6X7fNoEN1AukFgayWzfZ6Nwwyg/n9OjnTt7gI09+fA2g1oELg4MsDiyACLIwMszo9p4J0ZwMgBINvaPsNewPYMwevb52UMX9+Px/6sYKoMwLa2P3IvAEUqAwg8MsDipDIA29r+6L0ABNoLCP48G6kygMAjAyyODLA4MsDiyACLIwMsTrppINvaPsNegIVUGYBtbV97ASI9Pwxw57Ui0W+zFM9p2Z6v9U2VAdjW9rUXMAC2tf2Mou9JlQEEHhlgcboNoIEgB9bzmYcGGHWXvfDlSFd1AYtjMoC6gbEgjuenmwayre1PuxfAOA5gW9vPtBdwpqd5DKBuYAyop7M0CFycpwa42w1EZQG2tf1RewGtrf+ZjukGgWxr+xkHfnsuu4DWwaDGAr601u+VfrAxQPaWkA1UfUMHgT1jgcgbNBiw3JDi8V6GWwaIXhOY1QTR5bqjG8WtYfvvrATDBZK3u4CeLGDpCmbHu3Hc1ctlIahXzFVMwFQ/dHcH19+dCUs9eN0d3DW4izLB6niLX0rgXsCMLdqTqPrqMkCLy9TybXi2/lIMGaDHBMoC94hI/RthXYBMcI/oMZPJAK2ukwme0yu+ZaXWnAFkAgwjxC+lcxp4ROs1M9kPU6Kw1ANij2bYkbB9YVfNBgyNAGaAHjeubAKr+KgdWvg2b++NYwytIQJEOZHb8/AuoDe4FbIBm/ilOGSADUQmKGWObIAqk8fBHNeTPpYLKGcwArIMXqey3I96WW8hzWgEdMyeR/JCzvqhTVAKpxE84vQ+jxl62BNxJzGbGbziiTqIG/4EMOpi6rOZQoQZvP878hT2kEfA0beTX00bLcJ4/vYR0Ufwh74DwOOa+og1BI8sM+p9DMNfAuFhghqLKSK6lJEv4xhugI0II7DB8BYWmhdEMFRGJCzlpQiiZuZswCL8BlUwNTMZgU34DcqgjshoBlbR99AHWJPBCBmE30gT6BFMZsgk+p6UQZ8RaYisgtdMUYgrLMaYRWghhBCi4j/J9GJrJK+7IQAAAABJRU5ErkJggg=="
+    },
+    {
+      "id": "progression.starter/icon-measurement",
+      "version": 1,
+      "sha256": "b62794a76c51930eecd6a094373058bf137b4ca981b1a4a653925b097edb7283",
+      "mime": "image/png",
+      "width": 128,
+      "height": 128,
+      "bytes": 1483,
+      "alt": "Measured, not guessed achievement emblem",
+      "variant": "default",
+      "license": "CC0-1.0",
+      "attribution": "Original geometric artwork created for Nobodyworld Skill Progression, 2026.",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFkklEQVR4nO2d3XEkIQyE8dUFcLFcGk7DOTgG5+A0nIZjuQz2nqjawjADoiX09z26vLuIbiSGYYZSkiRJkiSJyMvpBkjw+Pf9oH725c9f133kKrgdoVfxYgzTQUgKfodVQ5hrtCbRR1gyg5mGWhC+xYIRVDfQougjtJpBZaM8Cd+izQiqGuNZ+BYtRvh1ugGVSOKXoife4y6U6IjP91fyZ98+voAt6XMyGxw1AIf4O2LPwmGKUyY48qNo4e9E3xGM87t7SBtB3AAo8UfCSKRs7t+WNIGoARDi9zpfQvQRXO2RMoHIj+wKr030ERzt5DYCuwHQ4msUvgXdZk4TsBpgR3yLwrcgY+AyAZsBqOJ7EL4FFROHCVgMgBDfg/AtiPjQJoAvBaf4Y57joi5YoddQoG6iNC6C8D1240ZlAlgGSPHX2M0GqExw7G5gZPEriJKwCySNrLqxBhtV+B7UPtktBdsZIMXHUPtjNRPsloIt95wS/1S6nAEVm1QmEDMAQnzNwrcg4lz5DqoByCUgxb8GsQtp5TuopYBkAIr4O1gTvyIdO8UEv1c/QIU6+q3cCq607f18fyW19+3jS8T4yxlAOvW3aBa/FJ5YObPAkgFO133t4lfadmqeD7CsBFqt2drh6NdpA1AmGFZGrHYo/TirFzwD5EofD9SVwjumrgK0PMbUQ0O50Wr2x7/vx90CETQD5OjnhSMLwAygYSRGAtXftyVgNf2fHP2Sv33K8KsLRHdlQM3j4ckZLg0wO/qz9suyOhe40jEzQHC2DZCj/wyoK4KhATRf+yfrjPTMEhCcLQNk+j8LogxkBghO1wBZ/33S05WcATL962C3DGQJCE4aIDhiu4IlyDuS62QGCM4PA8xcAeQEUBcrE8FWX/MlIE24R5aA4KQBgpMGCE4aIDhpgOCkAYKTBghOGmACz0vM5heCKFwJOnq2n/qmD+2EygCf76+3o/n5f3qve/FGGAOsimft3URUQpSAWTFXSoMX3GeA3nuGRmKu/t0DPwww88ZJrrdVoFl9ydQoHitxzhi11dd9BqhQxfeOWwOsCDozR/BqELcGeOZq9F+J77n2V0IYYESUS70ryAawMhG8ohXbovi7+zO7Bjh1lv0JIqX7nq6hS0AlgvgjtgxgpQxQ22clrh0Du80A6FHtNUsMDeBtHoC4GWSZkZ7bGUBzGaAu5lg4pwD1dJbbElDpmeBqzd+C+Ehu0/zJl0UixaBkKK2nnaz2db4qtqwL4H3kV24NsDoZ1DgXqFztBVj5n5Os9u+dfrAdQVLHnCHQLPAsqBigJUDzFYEHOOZZUwbwtiYQhRnd4JPAzAI8cL2VZdoAlCyQJsBA6cdZvVguA1Eutboti2sNgGPyumSAlSzAVQq0m4Ar3hXxV3QiTe5OnyFsCUTcXOKXIrgSiDhA2RoWTE8yAKUU7GLNBCfipkzUt67vpUtB+10aQcbHLX4pggYoJd8wOgO1j6gG2JoDrP5oLhJdIy1+KYBJYJoAwwnxS9ksAc9Qy0EpsUvCTj8g7tEc2xDyHGzUbKBhEMAMQHFjZBPsio+6Qwu/zUs9cUzDaJAAESfy9jy8BFAbFyEbaBO/FIYMUEFkglJ8ZANUTBwbc1h3+uwcQOnBCMgYuHZlsW/12j2F1KIR0G3m3JInstcPbYJSdBqBo53c+zFFN3siziTWZgau9khtxBXf7Ys6mHp0pSBhBu7fltyFfWS7N/p08rvLRs6NGWjDSW/BP7rfn+OYeok1BI4sc+rZi+MPfHCYoEX7drSTD94cN0BFwgja0PDElZrHwzV0hiRa4lXRiBbP2UCL8BVVjWnxZARtwldUNqqHRTNoFf0Z9Q1ssWAEC8JXzDS0hyYzWBL9GZONHiFpCKuCt7gI4o4dY3gROkmSJEka/gNnGzvzIZ34RgAAAABJRU5ErkJggg=="
+    },
+    {
+      "id": "progression.starter/icon-recovery",
+      "version": 1,
+      "sha256": "9c28cb013bd4b876f5a1a70ad8def1bfad864c8870fc190f4437aeb53a342648",
+      "mime": "image/png",
+      "width": 128,
+      "height": 128,
+      "bytes": 1696,
+      "alt": "Second life achievement emblem",
+      "variant": "default",
+      "license": "CC0-1.0",
+      "attribution": "Original geometric artwork created for Nobodyworld Skill Progression, 2026.",
+      "data_base64": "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"
+    },
+    {
+      "id": "progression.starter/icon-microcontroller",
+      "version": 1,
+      "sha256": "1f32c76c12ce04c6b1dc9ce523c3a3db236e8c8de93df499dd0853b80ef21173",
+      "mime": "image/png",
+      "width": 128,
+      "height": 128,
+      "bytes": 1369,
+      "alt": "First program achievement emblem",
+      "variant": "default",
+      "license": "CC0-1.0",
+      "attribution": "Original geometric artwork created for Nobodyworld Skill Progression, 2026.",
+      "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAFIElEQVR4nO2dwZEcIQxFscsn3xyC09ogNoM9bQYbhNNyCL75ap+ommKbHpD0hQT/3Wda8D8SDXR3KYQQQgg5kS+rA/Dg95+//6S//fnj+9Z9tFXjNELPsosxUjfCU/BnZDVEuqAjid4jkxnSBJpB+JYMRggdYEbRe0Q1Q8igdhK+JZoRQgWzs/AtUYzwdXUAlZPELyVOe5e70KMjXt4/xL/99fZqGMk1K7PBUgMgxNeIPQrCFKtMsOSi1sI/E10jGPK/r/A2grsBrMTvCeORstHX9jSBqwEsxL/qfA/Re6Di8TKBy0W0wkcTvQciTrQR4AawFj+i8C3WMSNNADWARvyMwrdYtgFlApgBpOLvIHyLVZsQJoAYwEL8HYRvsWiftQnMl4Ipfp/HdkkXrKzXUEzdJAnuBOGv0LbbKhOYZQCKP4c2G1hlgmW7gSeLX7EoCVpM0sisG2tjTxX+CmmfaEuBOgNQfBtqf8xmAm0pULknkviSe22v38zgnQnc5gAc+WNIM4EUsQFmRj/Fn0NiAmkpEBlAIj6RgTaBWwng6J/Dq7+mDcDU74dHKZgyAMX3B20CSAlg3ceA6NdhA0gmGBz9Nkj6cVQv8wzA1I8BtT4wZIAojzGROUZ0M80AHP1YEFnAzACc+Pli1d9PNxBG07/n6I9sNs/2j17rbqMozOPho0QWv5T48bXcGiDa6M/Sueg4Z+cCdzqmyQBZxK9kifeb9g9Wzfwj3ml4iv7r7bW8vH+Ul/cPVV90MwDv/feip2eaEkAwqAzAhZ+1WCwMqecAErJMkLRI2uk9mC4zAOv/nlzpKi4BTP8x0JYBTgIPZ8kcQJI1Ms4bMmTHJQbwwtI0GcSUwBJwOJ8MMHIHwAlgLGYmgq2+W5eAR06Zd8zCEnA4NMDh0ACHQwMcDjeDgKTdDCLnQAMcDg1wONwMApJhpZQZ4HBogMOhAQ7nmM2gjHMIDz5lgJFXjnq/zZLcM7M93+rLEnA4W5eADLdhq2EGOBxuBgHZejOIE8EYaM9nXhpg1bfsCZYrXTkHOJzuSI/+fqCIM3zvGC3eFsYMcDhdA3AesBc9PW9FjlQGMt5tePSH9mWRaUpAxJp/R5Z4bw0wWga81gSydGqGyV8lTQaoRDdB9Phahkb4zBPDpazphF2+HDpzfcn2b4tZBsjm/OxY9bdpCeD+ABbE3daQAbgmkJMR3cwngcwCGFBrLcMGkGQBmsAGST+O6gW5DeSEEAOiX6cMMJMFWApskKT+GZ2mMwBN4Ada/FIcVwJpgjm8+ktkAEkWIDKQo78URQZgKcDhkforbiWAJhjD+y2s6hW+2Y9L8DWzfaR9o1mpVWeA2YszE1yzQvxSDDJARZoJSjk7G2j6wWKPZtmBkMfGnpoNIgwCMwNI3HiyCbTiW+3Qmm/zSr84FmE0eGDRTsvtefMSIA3uhGwQTfxSABmgYpEJStkjG1i1CXEwB3rSR/MByh2MYNkG1Kks+FEv7VdIMxrBOmbkkTyXs37WJiglphEQcaLPY7oe9rT4JnE0M6Di8TqI637a1+rD1L07BQ8zoK/teQp7yXFv66+TP7tt1AiD/O8rvI/gLz3vj/hMvccaAiLLrHr2YvkDHwgTtGhM4VFSVj54s9wAFQ8jRCPCE1dhHg+P0BmeRGlviCBads4GUYSvhAqmZScjRBO+EjKoKzKaIaroj4QPsCWDETIIX0kT6BWRzJBJ9EdSBt3D0xBZBW/ZohHP0BhjF6EJIYSQhv/Mk+JnnHfKqAAAAABJRU5ErkJggg=="
+    }
+  ]
+}
