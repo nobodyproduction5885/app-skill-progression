@@ -1,14 +1,34 @@
-# app-skill-progression
+# Skill Progression
 
-Track practice and achievements using local evidence.
+**Side project** · Source under review
 
-This source edition is under review. Keep personal inputs, recordings, credentials, local profiles and exports outside the checkout. Some assets and local tooling are omitted.
+Track personal practice with evidence references and portable achievement records.
 
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Notices](THIRD-PARTY-NOTICES.md) · [Badge artwork](examples/ASSET-RIGHTS.md)
 
-## Source checks
+## Try a small example
 
-- Install dependencies with npm ci --ignore-scripts and run npm run build.
+Start with [`examples/starter.catalog.json`](examples/starter.catalog.json).
+
+Compare a sample badge with a practice record. Check that exporting a copy preserves the evidence references. Read the [artwork terms](examples/ASSET-RIGHTS.md).
+
+## Scope and data
+
+The badge illustrations have separate reuse terms. An illustration or self-recorded achievement does not establish independent certification.
+
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
+
+## Check the source
+
+Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+```
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
